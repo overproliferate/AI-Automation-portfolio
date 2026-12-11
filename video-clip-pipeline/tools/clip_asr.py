@@ -2,7 +2,7 @@
 """One Whisper pass (faster-whisper, CPU int8) -> word timings JSON. Run ONLY through heavy-run.sh:
   python3 clip_asr.py VIDEO OUT.json [--model medium.en] [--prompt "..."]
 Output: {"source","model","duration","words":[{"w","s","e","p"}]}  (p = ASR probability)"""
-import sys, json, subprocess, time, argparse, numpy as np
+import json, subprocess, time, argparse, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('out')
 ap.add_argument('--model', default='medium.en'); ap.add_argument('--start', type=float, default=0.0); ap.add_argument('--dur', type=float, default=None); ap.add_argument('--prompt', default=None)
 A = ap.parse_args()

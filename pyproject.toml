@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+# Pyflakes plus syntax errors. The existing scripts are compact one-liners;
+# a style pass would rewrite them without changing behavior.
+select = ["F", "E9"]

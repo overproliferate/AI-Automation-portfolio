@@ -3,6 +3,10 @@
 Cuts 1080x1920, 30 fps Shorts/Reels from finished long-form videos. A pick (which segment of which master) goes in; a rendered clip plus
 captions, cover image, contact sheet, metadata and a **QA report** come out. Cuts are snapped to real silence and verified against **Whisper word timings**.
 
+The GIF below is a short, scaled preview of the synthetic demo (`examples/make_demo_master.sh`, test pattern and tone bursts). It is not real footage.
+
+![Synthetic demo clip from the pipeline](../docs/media/video-clip-pipeline.gif)
+
 ## Stack
 Python, `ffmpeg`/`ffprobe`, `numpy`, `Pillow`, `faster-whisper` (CPU, int8) for word timings and ASR QA.
 
