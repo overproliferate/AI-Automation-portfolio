@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Summaries for the both-sides BTC paper test. Usage: summarize.py [--day YYYYMMDD] [--since EPOCH] [--all] [--write]"""
-import json, glob, os, sys, argparse, datetime as dt, zoneinfo, statistics as S
+import json, glob, os, argparse, datetime as dt, zoneinfo, statistics as S
 BASE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(BASE, "data")
 CT = zoneinfo.ZoneInfo("America/Chicago")
 ap = argparse.ArgumentParser(); ap.add_argument("--day"); ap.add_argument("--since", type=float); ap.add_argument("--all", action="store_true"); ap.add_argument("--write", action="store_true")

@@ -170,7 +170,8 @@ def decide_check(c, action, domain=None, limit=5):
     return {
         "action": action, "domain": domain, "flag": flag, "reason": why, "confidence": confidence,
         "constraints": [{"id": r["id"], "title": r["title"], "body": r["body"], "kind": r["kind"],
-                         "requires_approval": bool(r["requires_approval"]), "source": r["source"]} for r in rules],
+                         "priority": r["priority"], "requires_approval": bool(r["requires_approval"]),
+                         "source": r["source"]} for r in rules],
         "similar_decisions": by["decision"], "taste_examples": by["taste"], "live_priorities": by["priority"],
         "how_to_use": "Follow every constraint. If flag=ask_owner, do the reversible prep work, then ask the owner before the irreversible step.",
     }

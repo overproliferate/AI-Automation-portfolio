@@ -7,6 +7,8 @@ and a flag: `proceed`, `proceed_if_compliant` or `ask_owner`.
 > **This repo ships the code and a fictional example dataset only** (`app/seed_example.py`, every row marked `EXAMPLE DATA`).
 > The real rules, decisions and preferences this was built around are private and are not included.
 
+![Second Brain dashboard with the example seed data](../docs/media/second-brain-dashboard.png)
+
 ## Stack
 Python, FastAPI + uvicorn (REST API and a small dashboard), SQLite with **FTS5 full-text search** (porter stemming, BM25 ranking),
 the official `mcp` Python SDK (FastMCP, stdio transport), plain HTML/JS dashboard.

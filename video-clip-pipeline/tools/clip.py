@@ -7,7 +7,7 @@ Subcommands (run render/qa-asr through heavy-run.sh, one at a time):
   render --id X [--id Y ...]   snap -> captions -> render -> QA (non-ASR) -> cover, contact sheet, metadata
   qa-asr --id X [...]          Whisper (small.en) word-preservation + caption-timing check on the rendered clip
 Audio is never sped up or time-stretched: only volume gain, a gentle limiter and short fades are applied."""
-import argparse, json, os, re, subprocess, sys, math, difflib, time
+import argparse, json, os, re, subprocess, sys, difflib, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 ROOT = os.environ.get('CLIP_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T = ROOT + '/tools'
@@ -34,7 +34,10 @@ FF_THREADS = int(os.environ.get('CLIP_FF_THREADS', '2'))      # keep each ffmpeg
 def run_ff(cmd, timeout=300, text=False):
     """All ffmpeg calls go through here: guard + hard wall-clock limit (coreutils timeout, kills the real ffmpeg via the shim's exec)."""
     ff_guard(cmd)
-    if os.path.basename(cmd[0]) == 'ffmpeg' and '-threads' not in cmd: cmd = [cmd[0], '-threads', str(FF_THREADS)] + cmd[1:]
+    if os.path.basename(cmd[0]) == 'ffmpeg':
+        # ffmpeg reads stdin for 'q'. In the background that read gets SIGTTIN and the encode stops.
+        if '-nostdin' not in cmd: cmd = [cmd[0], '-nostdin'] + cmd[1:]
+        if '-threads' not in cmd: cmd = [cmd[0], '-threads', str(FF_THREADS)] + cmd[1:]
     return subprocess.run(['timeout', '-k', '10', str(int(timeout))] + cmd, capture_output=True, text=text)
 def sh(cmd, timeout=300, **k):
     if cmd and os.path.basename(cmd[0]) == 'ffmpeg': return run_ff(cmd, timeout, text=True)
@@ -285,7 +288,6 @@ def render(d, prof_all, pick, outdir, ver='v1'):
     J['segments'] = [[round(a + tin, 4), round(b + tin, 4)] for a, b in segs]
     # fill
     if prof['fill'] == 'blur':
-        bg = '[v0]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,gblur=sigma=10,scale=%d:%d,eq=brightness=-0.30:saturation=0.85[bg]' % (W, H)
         fg_in = '[v0]split=2[v0a][v0b];[v0a]scale=135:240:force_original_aspect_ratio=increase,crop=135:240,gblur=sigma=5,scale=%d:%d:flags=bicubic,eq=brightness=-0.38:saturation=0.8[bg];[v0b]scale=%d:%d:flags=lanczos[fg];' % (W, H, INSET['w'], INSET['h'])
         graph_v = SEGV + '[vsrc]fps=30,setsar=1[v0];' + fg_in
     else:
@@ -395,7 +397,7 @@ def qa(d, base, J, caps, prof, pick, vid):
     cov = base + '_cover.jpg'; sh(['ffmpeg', '-y', '-v', 'error', '-ss', '%.2f' % ct, '-i', out, '-frames:v', '1', '-q:v', '2', cov])
     ci = np.asarray(Image.open(cov).convert('L')).astype(float); inset_reg = ci[INSET['y']:INSET['y'] + INSET['h'], INSET['x']:INSET['x'] + INSET['w']]
     Q['cover'] = dict(file=cov, t=round(ct, 2), shows_hook_and_chip=Q_cover_in_hook, before_title=ct < 3.2, inset_std=round(float(inset_reg.std()), 1), ok=float(inset_reg.std()) > 12)
-    n = 12; fs = [Image.open(Image.open) for _ in []]
+    n = 12
     ims = []
     for i in range(n):
         t = (dur + END_S - 0.05) * (i + 0.5) / n; p = '/tmp/_cs_%d.jpg' % i
@@ -452,7 +454,6 @@ def qa_asr(d, prof_all, pick, ver='v1'):
     missing = [ew[i] for t, i1, i2, j1, j2 in sm.get_opcodes() if t in ('delete', 'replace') for i in range(i1, i2)]
     first_ok = ew[:3] == hn[:3] or sm.ratio() > 0 and set(ew[:2]) <= set(hn[:4]); last_ok = set(ew[-2:]) <= set(hn[-4:])
     # caption timing: first word of each expected cue vs ASR word onset
-    hn1 = [norm(w[0]) for w in hw]
     def match(seq, words):                    # nearest occurrence of the cue's first two words
         nw = [norm(w[0]) for w in words]; best = None
         for k in range(len(words)):

@@ -98,7 +98,6 @@ def process_market(st, now, slug, h, start, sec, books, m):
         snap["mirror_ok"] = (uap is None or dbp is None or abs((1 - dbp) - uap) < 0.0051) and (dap is None or ubp is None or abs((1 - ubp) - dap) < 0.0051)
     jappend(os.path.join(DATA, f"snapshots-{day_tag()}.jsonl"), snap)
 
-    prev = st["last_snap"].get(slug)
     # --- resolve one-leg test for trades opened at previous snapshot of this market
     for tr in st["pending"]:
         if tr["slug"] == slug and tr.get("next_checked") is False:

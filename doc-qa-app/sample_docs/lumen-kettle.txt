@@ -1,0 +1,7 @@
+EXAMPLE DATA (fictional). This is not a real product manual.
+
+Lumen Kettle care notes.
+
+To descale the Lumen Kettle, fill it with equal parts water and white vinegar, bring it to a boil once, let it sit for fifteen minutes, then rinse with fresh water twice.
+
+The kettle beeps twice when the water reaches a simmer. It does not connect to a network. Empty it after each use.

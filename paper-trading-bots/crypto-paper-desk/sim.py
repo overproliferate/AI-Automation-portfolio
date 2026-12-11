@@ -9,7 +9,7 @@ Hard limits baked in:
     DexScreener tokens/v1, RugCheck public report / insiders graph / rugs ticker, public Solana RPC.
   * If a source cannot be fetched, the run says so. Prices are never invented.
 """
-import argparse, asyncio, base64, json, math, os, re, sys, time, unicodedata
+import argparse, asyncio, base64, json, os, re, time, unicodedata
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -373,7 +373,6 @@ class Sim:
             if rep:
                 coin["creator"] = rep.get("creator"); coin["name"] = (rep.get("tokenMeta") or {}).get("name")
                 coin["symbol"] = (rep.get("tokenMeta") or {}).get("symbol")
-                da = rep.get("detectedAt")
                 # curve_min from detectedAt only if it was before tonight's start (prompt). Not reliable here -> stays null.
         coin["creator_bal_mig"] = await self.creator_balance(coin["creator"], mint)
         self.room[mint] = coin
@@ -443,7 +442,7 @@ class Sim:
                            dex_known=p is not None, liquidityUsd=liq_at_drop)
             return
         if p is None: return  # never passes a coin DexScreener doesn't know (yet)
-        price = self.record_price(mint, p)
+        self.record_price(mint, p)
         coin["pool"] = p.get("pairAddress")
         coin["name"] = coin["name"] or p["baseToken"].get("name"); coin["symbol"] = coin["symbol"] or p["baseToken"].get("symbol")
         if (p.get("liquidity") or {}).get("usd") is None:

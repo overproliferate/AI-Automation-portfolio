@@ -4,7 +4,7 @@ Usage: ./venv-paper/bin/python replay.py runs/run11-20261204 [--bounce 3 --crash
 Only recorded ticks are used. A coin whose ticks end before it exits is reported as UNRESOLVED (never guessed).
 Limits: ticks exist only while sim.py watched the coin (waiting/open/60 s scan polls/30 min after a skip or close); entries can't be
 checked against coins the scanner killed; fills are at the tick price (no slippage), same as sim.py."""
-import json, sys, argparse, collections
+import json, argparse, collections
 ap = argparse.ArgumentParser()
 ap.add_argument("run"); ap.add_argument("--dip", type=float, default=15); ap.add_argument("--crash", type=float, default=30)
 ap.add_argument("--bounce", type=float, default=3); ap.add_argument("--settle", type=float, default=6); ap.add_argument("--min-dd", type=float, default=8)

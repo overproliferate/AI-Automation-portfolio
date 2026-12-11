@@ -2,7 +2,7 @@
 import os, sys, hmac
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from typing import Optional
-from fastapi import FastAPI, Depends, HTTPException, Header, Request, Query
+from fastapi import FastAPI, Depends, HTTPException, Header, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 import brain
