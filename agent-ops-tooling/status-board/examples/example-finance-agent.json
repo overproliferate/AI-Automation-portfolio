@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "agent": "Example Finance Agent",
+  "updated_at": "2026-01-01T09:00:00-06:00",
+  "summary": "SYNTHETIC EXAMPLE: preparing the monthly report",
+  "open_tasks": [
+    {"id": "FIN-1", "title": "Reconcile monthly report", "status": "waiting", "waiting_on": "owner", "waiting_on_name": "Owner",
+     "waiting_for": "Approval of the draft", "due": "2026-01-05", "priority": "normal", "updated_at": "2026-01-01T09:00:00-06:00", "link": null}
+  ],
+  "recently_done": [{"id": "FIN-0", "title": "Filed last month's receipts", "done_at": "2025-12-30T10:00:00-06:00"}],
+  "routines": [{"name": "Weekly sweep", "schedule": "Mondays 8am", "enabled": true, "next_run": "2026-01-05T08:00:00-06:00"}]
+}

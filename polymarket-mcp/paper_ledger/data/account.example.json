@@ -1,0 +1,8 @@
+{
+  "label": "SYNTHETIC EXAMPLE - not a real account",
+  "currency": "pretend USD",
+  "starting_cash": 100.0,
+  "cash": 90.0,
+  "created_ct": "2026-01-01 09:00 AM CT",
+  "real_orders": false
+}

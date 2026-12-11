@@ -1,0 +1,6 @@
+examples/demo/
+renders/
+CHECKPOINT.txt
+__pycache__/
+*.mp4
+*.wav

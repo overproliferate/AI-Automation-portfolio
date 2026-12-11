@@ -1,0 +1,4 @@
+runs/
+carry-*.json
+daily-pnl*.json
+__pycache__/

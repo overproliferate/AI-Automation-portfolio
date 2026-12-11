@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Brain</title>
+<style>
+:root{--paper:#FEF9F5;--ink:#050402;--red:#FB0602;--mut:#6b655e;--line:#e6dfd6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:20px;margin:0}h1 i{color:var(--red)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px}
+nav button,.btn{border:1px solid var(--ink);background:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.on,.btn.pri{background:var(--ink);color:#fff}
+main{padding:0 20px 40px;max-width:1100px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+.card h3{margin:0 0 4px;font-size:15px}.meta{color:var(--mut);font-size:12px}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin-right:4px;background:#faf5ee}
+.red_line{border-color:var(--red);color:var(--red)}.love{border-color:#2a7;color:#2a7}.reject{border-color:var(--red);color:var(--red)}
+textarea,input,select{font:inherit;padding:6px 8px;border:1px solid var(--ink);border-radius:6px;background:#fff;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.row>*{flex:1;min-width:140px}
+#capture{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px;margin:8px 20px}
+pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:8px;border-radius:6px}
+.flag-ask{color:var(--red);font-weight:700}.flag-go{color:#2a7;font-weight:700}
+</style></head><body>
+<header><h1>Second <i>Brain</i> <span class="meta">private · localhost only</span></h1>
+<input id="q" placeholder="Search everything…" style="max-width:340px"><button class="btn pri" onclick="doSearch()">Search</button>
+<span id="stats" class="meta"></span><button class="btn" onclick="resetToken()">token</button></header>
+<div id="capture"><b>Quick capture</b> <span class="meta">brain dump, rule tweak, taste verdict — lands in the Inbox for triage</span>
+ <textarea id="cap" rows="2" placeholder="e.g. 'Never schedule posts before 9 AM' or 'Love this hook: …'"></textarea>
+ <div class="row"><select id="caphint"><option value="">module (optional)</option><option>rule</option><option>decision</option><option>taste</option><option>priority</option></select>
+ <button class="btn pri" onclick="capture()">Capture</button></div><div id="capmsg" class="meta"></div></div>
+<nav id="tabs"></nav><main id="out"></main>
+<script>
+const TABS=['Check','Rules & Red Lines','Decision Log','Taste & Voice','Live Priorities','Inbox'];
+let tok=localStorage.getItem('brain_token')||'',tab=0;
+function resetToken(){tok=prompt('API token (from data/api_token)','')||'';localStorage.setItem('brain_token',tok);load()}
+async function api(p,o={}){if(!tok)resetToken();o.headers=Object.assign({'X-Brain-Token':tok,'Content-Type':'application/json'},o.headers||{});
+ const r=await fetch(p,o);if(r.status==401){localStorage.removeItem('brain_token');tok='';throw new Error('bad token')}return r.json()}
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tabs(){document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};load()">${t}</button>`).join('')}
+async function load(){tabs();const o=document.getElementById('out');
+ try{const s=await api('/api/stats');document.getElementById('stats').textContent=`${s.rules} rules · ${s.decisions} decisions · ${s.taste_examples} taste · ${s.live_priorities} priorities · ${s.inbox_new} in inbox`;
+ if(tab==0)o.innerHTML=checkUI();
+ if(tab==1){const r=await api('/api/rules?active=');o.innerHTML=group(r,'phase',x=>`Phase ${x.phase}`,ruleCard)}
+ if(tab==2){const r=await api('/api/decisions');o.innerHTML=r.map(d=>`<div class="card"><h3>${E(d.situation)}</h3><div class="meta">${E(d.date)} · ${E(d.domain)}</div><p><b>Chose:</b> ${E(d.chosen_option)}<br><b>Options:</b> ${E(d.options_considered)}<br><b>Why:</b> ${E(d.reasoning)}<br><b>Outcome:</b> ${E(d.outcome)}</p><div class="meta">source: ${E(d.source)}</div></div>`).join('')}
+ if(tab==3){const r=await api('/api/taste');o.innerHTML=group(r,'lane',x=>x.lane,t=>`<div class="card"><h3><span class="tag ${t.verdict}">${t.verdict}</span>${E(t.title)}</h3><div>${E(t.why)}</div><div class="meta">${E(t.kind)} · by ${E(t.approver)} · ${E(t.ref_path_or_url)} · source: ${E(t.source)}</div></div>`)}
+ if(tab==4){const r=await api('/api/priorities');o.innerHTML=group(r,'area',x=>x.area,p=>`<div class="card"><h3>${E(p.label)}</h3><div>${E(p.value)}</div><div class="meta">${E(p.kind)} · as of ${E(p.as_of)} · source: ${E(p.source)}</div></div>`)}
+ if(tab==5){const r=await api('/api/inbox?status=new');o.innerHTML=r.length?r.map(i=>`<div class="card">${E(i.text)}<div class="meta">${E(i.created_at)} · hint: ${E(i.module_hint)||'—'} · ${E(i.source)} <button class="btn" onclick="triage(${i.id},'triaged')">triaged</button> <button class="btn" onclick="triage(${i.id},'dismissed')">dismiss</button></div></div>`).join(''):'<p class="meta">Inbox empty.</p>'}
+ }catch(e){o.innerHTML='<p class="flag-ask">'+E(e.message)+'</p>'}}
+function group(list,key,label,card){const g={};list.forEach(x=>(g[label(x)]=g[label(x)]||[]).push(x));return Object.entries(g).map(([k,v])=>`<h2>${E(k)}</h2>`+v.map(card).join('')).join('')}
+function ruleCard(r){return `<div class="card" style="${r.active?'':'opacity:.5'}"><h3><span class="tag ${r.kind}">${r.kind}</span>${r.requires_approval?'<span class="tag red_line">needs owner OK</span>':''}${E(r.title)}</h3><div>${E(r.body)}</div><div class="meta">${E(r.domain)} · priority ${r.priority} · source: ${E(r.source)} · <a href="#" onclick="toggle(${r.id},${r.active?0:1});return false">${r.active?'deactivate':'activate'}</a></div></div>`}
+async function toggle(id,a){await api('/api/rules/'+id,{method:'PATCH',body:JSON.stringify({active:a})});load()}
+function checkUI(){return `<h2>Decision check</h2><p class="meta">What bots run before recommending or acting.</p><div class="row"><input id="act" placeholder="Proposed action, e.g. should I call the dealer?"><input id="dom" placeholder="domain (optional): cars, fitness, creative, business…" style="max-width:300px"><button class="btn pri" onclick="check()">Check</button></div><div id="chk"></div>`}
+async function check(){const r=await api('/api/decide_check',{method:'POST',body:JSON.stringify({action:act.value,domain:dom.value||null})});
+ chk.innerHTML=`<p>Flag: <span class="${r.flag=='ask_owner'?'flag-ask':'flag-go'}">${r.flag}</span> · confidence ${r.confidence}<br><span class="meta">${E(r.reason)}</span></p>`+r.constraints.map(ruleCard).join('')+(r.similar_decisions.length?'<h3>Similar decisions</h3>'+r.similar_decisions.map(d=>`<div class="card">${E(d.situation)} → <b>${E(d.chosen_option)}</b></div>`).join(''):'')+(r.taste_examples.length?'<h3>Taste</h3>'+r.taste_examples.map(t=>`<div class="card"><span class="tag ${t.verdict}">${t.verdict}</span>${E(t.title)}</div>`).join(''):'')}
+async function doSearch(){tab=-1;tabs();const r=await api('/api/search?q='+encodeURIComponent(q.value));out.innerHTML='<h2>Search</h2>'+(r.results.length?r.results.map(x=>`<div class="card"><span class="tag">${x.module}</span><b>${E(x.title)}</b><div class="meta">${E(x.domain)}</div><div>${E(x.item.body||x.item.why||x.item.value||x.item.chosen_option||'')}</div><div class="meta">source: ${E(x.item.source)}</div></div>`).join(''):'<p class="meta">No matches.</p>')}
+async function capture(){if(!cap.value.trim())return;await api('/api/capture',{method:'POST',body:JSON.stringify({text:cap.value,module_hint:caphint.value})});cap.value='';capmsg.textContent='Captured.';load()}
+async function triage(id,s){await api('/api/inbox/'+id,{method:'PATCH',body:JSON.stringify({status:s})});load()}
+q.addEventListener('keydown',e=>{if(e.key=='Enter')doSearch()});load();
+</script></body></html>

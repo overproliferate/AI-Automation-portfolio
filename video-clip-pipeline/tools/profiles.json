@@ -1,0 +1,159 @@
+{
+ "channel_a": {
+  "name": "Channel A",
+  "dir": "channel_a",
+  "fonts": {
+   "display": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+   "display_ass": "DejaVu Sans",
+   "body": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+   "body_ass": "DejaVu Sans"
+  },
+  "colors": {
+   "dark": "#101820",
+   "light": "#F4F0E6",
+   "amber": "#FFB020"
+  },
+  "fill": "blur",
+  "y_cap": null,
+  "caption": {
+   "font": "body",
+   "color": "light",
+   "outline": "dark",
+   "size": 58
+  },
+  "hook": {
+   "font": "display",
+   "color": "amber",
+   "outline": "dark",
+   "size": 84
+  },
+  "title": {
+   "font": "body",
+   "color": "light",
+   "outline": "dark",
+   "size": 44,
+   "upper": true
+  },
+  "chip": {
+   "font": "body",
+   "color": "light",
+   "box": "dark",
+   "size": 30
+  },
+  "emphasis": [
+   [
+    "(?i)\\bimportant\\b",
+    "amber"
+   ]
+  ],
+  "endcard": {
+   "head": "FULL VIDEO",
+   "sub": "on the channel",
+   "foot": "CHANNEL A",
+   "bg": "dark",
+   "head_color": "amber",
+   "sub_color": "light",
+   "foot_color": "light",
+   "head_font": "display",
+   "sub_font": "body"
+  },
+  "disclaimer_chip": [
+   "EXAMPLE DISCLAIMER LINE 1",
+   "example disclaimer line 2"
+  ],
+  "hashtags": [
+   "#example",
+   "#shorts"
+  ],
+  "banned": [
+   "example_banned_word"
+  ],
+  "cta_line": "Full video on the channel: {full_title} ({handle}). [link goes here once live]",
+  "legal": [
+   "Example legal line: replace with your own."
+  ],
+  "handle": "@example_channel",
+  "tp_max": -1.5,
+  "gain_trim_db": 0.0,
+  "endcard_head_size": 120,
+  "inset_border_color": "amber"
+ },
+ "channel_b": {
+  "name": "Channel B",
+  "dir": "channel_b",
+  "fonts": {
+   "display": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+   "display_ass": "DejaVu Sans",
+   "body": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+   "body_ass": "DejaVu Sans"
+  },
+  "colors": {
+   "dark": "#101820",
+   "light": "#F4F0E6",
+   "amber": "#FFB020"
+  },
+  "fill": "solid:dark",
+  "y_cap": 198,
+  "caption": {
+   "font": "body",
+   "color": "light",
+   "outline": "dark",
+   "size": 58
+  },
+  "hook": {
+   "font": "display",
+   "color": "amber",
+   "outline": "dark",
+   "size": 84
+  },
+  "title": {
+   "font": "body",
+   "color": "light",
+   "outline": "dark",
+   "size": 44,
+   "upper": true
+  },
+  "chip": {
+   "font": "body",
+   "color": "light",
+   "box": "dark",
+   "size": 30
+  },
+  "emphasis": [
+   [
+    "(?i)\\bimportant\\b",
+    "amber"
+   ]
+  ],
+  "endcard": {
+   "head": "FULL VIDEO",
+   "sub": "on the channel",
+   "foot": "CHANNEL B",
+   "bg": "dark",
+   "head_color": "amber",
+   "sub_color": "light",
+   "foot_color": "light",
+   "head_font": "display",
+   "sub_font": "body"
+  },
+  "disclaimer_chip": [
+   "EXAMPLE DISCLAIMER LINE 1",
+   "example disclaimer line 2"
+  ],
+  "hashtags": [
+   "#example",
+   "#shorts"
+  ],
+  "banned": [
+   "example_banned_word"
+  ],
+  "cta_line": "Full video on the channel: {full_title} ({handle}). [link goes here once live]",
+  "legal": [
+   "Example legal line: replace with your own."
+  ],
+  "handle": "@example_channel",
+  "tp_max": -1.5,
+  "gain_trim_db": 0.0,
+  "inset_border_color": "amber"
+ }
+}

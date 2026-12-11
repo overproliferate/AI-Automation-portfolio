@@ -1,0 +1,23 @@
+{
+ "_note": "EXAMPLE picks file pointing at the synthetic demo master from examples/make_demo_master.sh. Edit for real masters.",
+ "videos": {
+  "demo_master": {
+   "channel": "channel_a",
+   "path": "examples/demo/demo_master.mp4",
+   "srt": "examples/demo/demo.srt",
+   "words": "examples/demo/demo.words.json",
+   "full_title": "Demo master video",
+   "short": "Demo"
+  }
+ },
+ "picks": [
+  {
+   "id": "DEMO-A", "video": "demo_master", "in": 4.2, "out": 15.8,
+   "hook_text": "An example hook line goes here",
+   "label": "EXAMPLE LABEL", "cover_t": 6.0,
+   "title": "Example clip title", "description_lead": "Example description for the demo clip.",
+   "spoiler": false, "disclaimer_chip": false, "sources": [], "notes": "synthetic demo", "render": true,
+   "out_fallback": null, "short_ok": true
+  }
+ ]
+}

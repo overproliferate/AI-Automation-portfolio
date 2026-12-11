@@ -1,0 +1,8 @@
+{
+ "_note": "SYNTHETIC EXAMPLE, not a real run and not a performance claim",
+ "mode": "PAPER (no money, no orders)",
+ "start_cash": 100.0,
+ "closed_trades": 1,
+ "realized_pnl_after_fees": 0.8,
+ "rules_version": "R23"
+}
