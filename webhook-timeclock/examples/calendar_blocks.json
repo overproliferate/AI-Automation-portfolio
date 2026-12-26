@@ -1,0 +1,19 @@
+{
+  "note": "EXAMPLE DATA. Fictional recurring work blocks for the dry-run calendar adapter.",
+  "blocks": [
+    {
+      "id": "deep-work-am",
+      "title": "Deep work",
+      "days": ["mon", "tue", "wed", "thu", "fri"],
+      "start": "09:00",
+      "end": "12:00"
+    },
+    {
+      "id": "ops-review",
+      "title": "Ops review",
+      "days": ["mon", "wed", "fri"],
+      "start": "15:00",
+      "end": "16:00"
+    }
+  ]
+}

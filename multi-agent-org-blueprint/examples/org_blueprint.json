@@ -1,0 +1,77 @@
+{
+  "note": "EXAMPLE DATA. Fictional multi-agent org for the public demo. No real people, brands, or mailboxes.",
+  "org": "Example Automation Studio",
+  "brands": [
+    {
+      "id": "acme-studio",
+      "name": "Acme Studio",
+      "domain": "acme-studio.example",
+      "aliases": ["acme studio"]
+    },
+    {
+      "id": "northstar-ops",
+      "name": "Northstar Ops",
+      "domain": "northstar-ops.example",
+      "aliases": ["northstar ops"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "exec-router",
+      "title": "Executive router",
+      "brand": "*",
+      "kind": "executive",
+      "capabilities": ["route_task", "escalate", "request_approval"],
+      "allowed_actions": ["route_task", "escalate", "request_approval"],
+      "reports_to": null
+    },
+    {
+      "id": "research-acme",
+      "title": "Acme research specialist",
+      "brand": "acme-studio",
+      "kind": "specialist",
+      "capabilities": ["qualify_lead", "draft_brief"],
+      "allowed_actions": ["qualify_lead", "draft_brief"],
+      "reports_to": "exec-router"
+    },
+    {
+      "id": "outreach-acme",
+      "title": "Acme outreach specialist",
+      "brand": "acme-studio",
+      "kind": "specialist",
+      "capabilities": ["draft_outreach", "send_external_email"],
+      "allowed_actions": ["draft_outreach", "send_external_email"],
+      "reports_to": "exec-router"
+    },
+    {
+      "id": "ops-northstar",
+      "title": "Northstar operations specialist",
+      "brand": "northstar-ops",
+      "kind": "specialist",
+      "capabilities": ["qualify_lead", "dns_change", "account_change"],
+      "allowed_actions": ["qualify_lead", "dns_change", "account_change"],
+      "reports_to": "exec-router"
+    },
+    {
+      "id": "finance-reviewer",
+      "title": "Spend reviewer",
+      "brand": "*",
+      "kind": "reviewer",
+      "capabilities": ["review_spend", "spend"],
+      "allowed_actions": ["review_spend", "spend"],
+      "reports_to": "exec-router"
+    }
+  ],
+  "policy": {
+    "approval_required_for": [
+      "spend",
+      "purchase",
+      "send_external_email",
+      "send_external_message",
+      "dns_change",
+      "account_change"
+    ],
+    "default_external_send": "draft",
+    "brand_isolation": "strict"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "note": "EXAMPLE DATA. Fictional brands and mailboxes. send_mode defaults to draft; auto-send stays off unless auto_send_approved is true.",
+  "brands": [
+    {
+      "id": "acme-studio",
+      "name": "Acme Studio",
+      "from_name": "Alex Rivera",
+      "from_email": "alex@acme-studio.example",
+      "domain": "acme-studio.example",
+      "daily_limit": 2,
+      "send_mode": "draft",
+      "auto_send_approved": false,
+      "voice": "plain, specific, no hype"
+    },
+    {
+      "id": "northstar-ops",
+      "name": "Northstar Ops",
+      "from_name": "Sam Okonkwo",
+      "from_email": "sam@northstar-ops.example",
+      "domain": "northstar-ops.example",
+      "daily_limit": 1,
+      "send_mode": "auto",
+      "auto_send_approved": false,
+      "voice": "operations-first, short sentences"
+    }
+  ]
+}

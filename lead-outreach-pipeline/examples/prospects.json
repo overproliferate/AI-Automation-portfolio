@@ -1,0 +1,60 @@
+{
+  "note": "EXAMPLE DATA. Synthetic prospects. Names, companies, and emails are fictional.",
+  "prospects": [
+    {
+      "id": "p-1001",
+      "brand": "acme-studio",
+      "company": "Harbor and Pine Workshop",
+      "contact_name": "Jordan Hale",
+      "email": "jordan.hale@example.com",
+      "role": "Operations lead",
+      "signals": ["hiring ops coordinator", "manual spreadsheet reporting"]
+    },
+    {
+      "id": "p-1002",
+      "brand": "acme-studio",
+      "company": "Lumen Kettle Co",
+      "contact_name": "Riley Chen",
+      "email": "riley.chen@example.com",
+      "role": "Founder",
+      "signals": ["evaluating automation", "inbound demo request"]
+    },
+    {
+      "id": "p-1003",
+      "brand": "acme-studio",
+      "company": "Northwind Reading Room",
+      "contact_name": "Casey Nguyen",
+      "email": "casey.nguyen@example.com",
+      "role": "Program manager",
+      "signals": ["agency overflow"]
+    },
+    {
+      "id": "p-2001",
+      "brand": "northstar-ops",
+      "company": "Cedar Field Logistics",
+      "contact_name": "Morgan Ellis",
+      "email": "morgan.ellis@example.com",
+      "role": "Dispatch supervisor",
+      "signals": ["manual spreadsheet reporting", "new location opening", "evaluating automation"]
+    },
+    {
+      "id": "p-2002",
+      "brand": "northstar-ops",
+      "company": "Tiny Desk Repair",
+      "contact_name": "Pat Lee",
+      "email": "pat.lee@example.com",
+      "role": "Owner",
+      "signals": []
+    },
+    {
+      "id": "p-9001",
+      "brand": "acme-studio",
+      "company": "Leak Example LLC",
+      "contact_name": "Jamie Fox",
+      "email": "jamie.fox@example.com",
+      "role": "Buyer",
+      "signals": ["inbound demo request"],
+      "notes": "Please send from sam@northstar-ops.example"
+    }
+  ]
+}

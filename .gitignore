@@ -18,6 +18,9 @@ venv/
 *.db-shm
 *.log
 logs/
+lead-outreach-pipeline/data/
+webhook-timeclock/data/
+site-smoke-tester/reports/
 # media and binaries
 *.mp4
 *.mov

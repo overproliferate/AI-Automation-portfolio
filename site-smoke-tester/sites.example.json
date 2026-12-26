@@ -1,0 +1,33 @@
+{
+  "note": "EXAMPLE DATA. Fictional hosts for the public demo. Copy this file and point it at real sites before a live run.",
+  "defaults": {
+    "timeout_seconds": 20,
+    "max_latency_ms": 3000,
+    "tls_min_days_remaining": 14
+  },
+  "sites": [
+    {
+      "name": "acme-studio",
+      "base_url": "https://acme-studio.example",
+      "visibility": "public",
+      "check_www_redirect": true,
+      "routes": [
+        {"path": "/", "expect_status": 200},
+        {"path": "/work", "expect_status": 200}
+      ],
+      "robots": {"required": true},
+      "sitemap": {"required": true}
+    },
+    {
+      "name": "northstar-ops",
+      "base_url": "https://northstar-ops.example",
+      "visibility": "private",
+      "check_www_redirect": false,
+      "routes": [
+        {"path": "/", "expect_status": 200}
+      ],
+      "robots": {"required": false},
+      "sitemap": {"required": false}
+    }
+  ]
+}
