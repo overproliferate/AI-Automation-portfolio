@@ -4,7 +4,7 @@
 
 I design and direct AI-agent systems and automation tools, and build them with AI coding agents (the code here was written by AI coding agents working to my specifications). This repo collects working Python tooling from that work: client-facing automation demos, a retrieval-backed decision system, MCP servers, paper-trading research bots, a video automation pipeline, a document Q&A app, and the operations tooling that keeps a fleet of agents running on one machine.
 
-Everything in this repository is sanitized for public release: no credentials, no personal data, and no real rules, trade logs, footage, prospect lists, or results. Sample data is synthetic and labelled as such.
+Everything in this repository is sanitized for public release: no credentials, no personal data, and no real rules, trade logs, prospect lists, or results. Sample data is synthetic and labelled as such. The video demo is a preview of an AI-generated 9:16 UGC ad.
 
 ## What I Automate for Clients
 
@@ -62,13 +62,13 @@ flowchart LR
 
 ## Demo
 
-These pictures use the fictional example data shipped in the repo. The clip is a scaled preview of the synthetic test-pattern render from `video-clip-pipeline/examples/make_demo_master.sh`, not real footage.
+The Second Brain and Document Q&A screenshots use the fictional example data shipped in the repo. The clip is a preview of a real AI-generated 9:16 UGC video ad produced with the video pipeline.
 
 ![Second Brain dashboard with the example seed data](docs/media/second-brain-dashboard.png)
 
 ![Document Q&A answering a sample question in offline mode](docs/media/doc-qa-app.png)
 
-![Synthetic demo clip from the video pipeline](docs/media/video-clip-pipeline.gif)
+![Preview of a real AI-generated 9:16 UGC video ad from the video pipeline](docs/media/video-clip-pipeline.gif)
 
 ## Tech stack
 - **Languages:** Python (asyncio, standard library heavy), Bash, a little HTML/JS
